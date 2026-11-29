@@ -10,7 +10,7 @@ REJECTED = "REJECTED"        # net kg <= 0, ignored (rule 1)
 SUPERSEDED = "SUPERSEDED"    # older record of a re-tested lot, ignored (rule 5)
 
 
-@dataclass(frozen=True)                    # frozen = input can't be changed by mistake
+@dataclass(frozen=True)                    # input can't be changed by mistake
 class Lot:
     """One row of lots.csv - the delivery slip."""
     lot_id: str                            # "L4"
@@ -18,7 +18,7 @@ class Lot:
     chemistry: str                         # "NMC", "LFP", "MIXED", "unknown"
     gross_kg: Decimal                      # 410
     tare_kg: Optional[Decimal]             # 10, or None if blank (then 4% of gross is used)
-    soh: Optional[Decimal]                 # 81, or None if blank (then grade C)
+    soh: Optional[Decimal]                 # 81, balnk 4%
     condition: str                         # "OK", "SWOLLEN", "DAMAGED", "LEAKING"
     supplier: str                          # "S3"
     line_no: int = 0                       # row number in the CSV, breaks ties in rule 5
