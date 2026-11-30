@@ -20,7 +20,7 @@ def main():
                         help="reject OK lots that have no SoH instead of paying grade C")
     args = parser.parse_args()
 
-    settings = DEFAULT_SETTINGS                                  # everything from config.py
+    settings = DEFAULT_SETTINGS                                  # everything from config.py as change 
     if args.damaged_as_leaking:                                  # switch ON only for this run
         settings = replace(settings, damaged_policy=TREAT_AS_LEAKING)
     if args.reject_blank_soh:
