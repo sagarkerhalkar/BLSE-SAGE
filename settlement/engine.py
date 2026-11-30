@@ -1,4 +1,4 @@
-import calendar                                 # to find the last day of a month (28/30/31)
+import calendar                                 # to find the last day of a month 28/30/31
 from collections import defaultdict             # dict that creates an empty value for a new key
 from datetime import date                       # for dates like 13-Oct-2026
 from decimal import ROUND_HALF_UP, Decimal      # exact numbers + "half up" rounding for rule 6
@@ -23,9 +23,9 @@ def period_for(day: date, settings: Settings = DEFAULT_SETTINGS) -> Tuple[date, 
     """
     split = settings.period_split_day                           # 15, from config.py
     last = calendar.monthrange(day.year, day.month)[1]          # last day of this month (31 for Oct)
-    if day.day <= split or split >= last:                       # day 1 to 15 -> first period
-        return day.replace(day=1), day.replace(day=min(split, last))   # (split 31 -> whole month)
-    return day.replace(day=split + 1), day.replace(day=last)    # day 16 to month end -> second period
+    if day.day <= split or split >= last:                       # day 1 to 15  first period
+        return day.replace(day=1), day.replace(day=min(split, last))   # (split 31  whole month)
+    return day.replace(day=split + 1), day.replace(day=last)    # day 16 to month end  second period
 
 
 def resolve_retests(lots: List[Lot]) -> Tuple[List[Lot], List[Lot]]:
@@ -60,17 +60,17 @@ def grade_for(lot: Lot, settings: Settings = DEFAULT_SETTINGS) -> str:
     """Rule 2. Anything not OK, or with no SoH, is grade C."""
     if lot.condition.strip().upper() != "OK" or lot.soh is None:   # SWOLLEN/DAMAGED or blank SoH
         return "C"
-    if lot.soh >= settings.grade_a_min_soh:                       # 80 or more -> A  (L4: 81)
+    if lot.soh >= settings.grade_a_min_soh:                       # 80 or more  A  (L4: 81)
         return "A"
-    if lot.soh >= settings.grade_b_min_soh:                       # 60 to 79.99 -> B (L2: 71.5)
+    if lot.soh >= settings.grade_b_min_soh:                       # 60 to 79.99  B (L2: 71.5)
         return "B"
-    return "C"                                                    # below 60 -> C
+    return "C"                                                    # below 60  C
 
 
 def base_rate(chemistry: str, day: date, rates: RateTable,
               settings: Settings = DEFAULT_SETTINGS) -> Decimal:
     """Rule 3: rate per kg before the grade multiplier."""
-    chem = chemistry.strip().upper()                              # "nmc" -> "NMC"
+    chem = chemistry.strip().upper()                              # "nmc"  "NMC"
     if rates.has(chem):                                           # NMC, LFP, or any chemistry with
         return rates.rate_on(chem, day)                           # its own rate in config.py (13-Oct NMC -> 225)
     if chem == "MIXED":
