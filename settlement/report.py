@@ -4,22 +4,22 @@ from decimal import Decimal                 # exact numbers for money and kg
 
 def inr(amount: Decimal) -> str:
     """Indian digit grouping: 167975 -> 1,67,975.   (last 3 digits, then groups of 2)"""
-    digits = str(int(amount))                            # 167975 -> "167975"
-    if len(digits) <= 3:                                 # 625 -> "625", no comma needed
+    digits = str(int(amount))                            # 167975 "167975"
+    if len(digits) <= 3:                                 # 625 = "625", no comma needed
         return digits
     head, tail = digits[:-3], digits[-3:]                # "167" | "975"  (tail = last 3 digits)
     groups = []
     while len(head) > 2:                                 # cut the head into pairs from the right
-        groups.insert(0, head[-2:])                      # "167" -> take "67"
-        head = head[:-2]                                 #       -> "1" left
+        groups.insert(0, head[-2:])                      # "167" = take "67"
+        head = head[:-2]                                 #       = "1" left
     if head:
-        groups.insert(0, head)                           # add what's left: ["1", "67"]
-    return ",".join(groups + [tail])                     # "1" + "67" + "975" -> "1,67,975"
+        groups.insert(0, head)                           # add what's left: "1", "67"
+    return ",".join(groups + [tail])                     # "1" + "67" + "975" = "1,67,975"
 
 
 def kg(value: Decimal) -> str:
-    """Kg for display: whole number without decimals, else 2 decimals.  1152.00 -> "1,152",  9.6 -> "9.60" """
-    value = value.normalize()                            # 1152.00 -> 1152 (drops useless zeros)
+    """Kg for display: whole number without decimals, else 2 decimals.  1152.00  "1,152",  9.6  "9.60" """
+    value = value.normalize()                            # 1152.00  1152 (drops useless zeros)
     return f"{value:,.0f}" if value == value.to_integral() else f"{value:,.2f}"
 
 
@@ -61,9 +61,9 @@ def print_report(settlements, results, superseded, settings) -> None:
         if r.status == "PAID":                           # paid lots are already in the table, skip them
             continue
         line = f"  {r.lot.lot_id} ({r.lot.supplier}): {r.status}, net {kg(r.net_kg)} kg"
-        if r.deduction:                                  # leaking lots -> show the deduction (L6: Rs 3,625)
+        if r.deduction:                                  # leaking lots  show the deduction (L6: Rs 3,625)
             line += f", deduction Rs {inr(r.deduction)}"
-        if r.note:                                       # extra reason, e.g. "net weight is zero or negative"
+        if r.note:                                       # extra reason, e.g.           "net weight is zero or negative"
             line += f" - {r.note}"
         print(line)
 
