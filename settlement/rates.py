@@ -27,21 +27,21 @@ class RateTable:
 
     def add(self, chemistry: str, effective_from: date, rate: Decimal) -> None:
         """Add one rate, e.g. add("NMC", 12-Oct, 225)."""
-        entries = self._rates[chemistry.strip().upper()]  # "nmc " -> "NMC", gets (or creates) its list
+        entries = self._rates[chemistry.strip().upper()]  # "nmc " "NMC", gets (or creates) its list
         entries.append((effective_from, rate))            # add (date, rate) to the list
         entries.sort()                                    # keep the list in date order (oldest first)
 
     def rate_on(self, chemistry: str, day: date) -> Decimal:
         """Rate in force on a given day = latest rate that started on or before that day.
 
-        rate_on("NMC", 11-Oct) -> 210   (225 hasn't started yet)
-        rate_on("NMC", 12-Oct) -> 225   (225 starts that day)
-        rate_on("NMC", 30-Sep) -> error (no rate before 1 Oct)
+        rate_on("NMC", 11-Oct)  210   (225 hasn't started yet)
+        rate_on("NMC", 12-Oct)  225   (225 starts that day)
+        rate_on("NMC", 30-Sep)  error (no rate before 1 Oct)
         """
-        chemistry = chemistry.strip().upper()             # "nmc" -> "NMC"
+        chemistry = chemistry.strip().upper()             # "nmc"  "NMC"
         # keep only the rates that had already started on this day
         in_force = [rate for start, rate in self._rates.get(chemistry, []) if start <= day]
-        if not in_force:                                  # nothing started yet -> clear error
+        if not in_force:                                  # nothing started yet  clear error
             raise ValueError(f"No {chemistry} rate in force on {day}")
         return in_force[-1]                               # list is sorted, so the last one is the latest
 
