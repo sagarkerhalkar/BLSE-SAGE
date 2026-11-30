@@ -32,6 +32,11 @@ def print_report(settlements, results, superseded, settings) -> None:
     """Print the settlement table and the lot log on screen."""
     # 1. which policy switches were used - so nobody mixes up default and alternative runs
     print(f"Policies: DAMAGED = {settings.damaged_policy}, blank SoH = {settings.blank_soh_policy}")
+    split = settings.period_split_day
+    periods = "monthly" if split >= 31 else f"1-{split} and {split + 1}-month end"
+    print(f"Rules:    periods {periods}, "
+          f"grade A >= {settings.grade_a_min_soh}, grade B >= {settings.grade_b_min_soh} SoH, "
+          f"penalty ({', '.join(settings.penalised_conditions)}) Rs {settings.leak_deduction_per_kg}/kg")
     print()
 
     # 2. table header - :<9 = left-align in 9 spaces, :>8 = right-align in 8 spaces (numbers line up)
