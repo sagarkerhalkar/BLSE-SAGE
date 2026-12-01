@@ -1,0 +1,13 @@
+# Files Docker doesn't need to copy into the image
+.git
+.gitignore
+__pycache__/
+*.pyc
+.venv/
+out/
+output.csv
+*.xlsx
+*.pdf
+interview-prep.md
+Dockerfile
+.dockerignore
